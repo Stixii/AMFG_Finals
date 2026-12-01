@@ -8,6 +8,7 @@ public class PlayerController
     private readonly float gravity;
     private readonly float jumpHeight;
 
+    private const float AirSpeedMultiplier = 0.5f;
     private const float GroundCheckDistance = 0.05f;
 
     private Vector3 position;
@@ -73,19 +74,21 @@ public class PlayerController
     }
 
     private void MoveHorizontal(float deltaTime)
+{
+    float input = 0;
+    if (Input.GetKey(KeyCode.A)) input -= 1;
+    if (Input.GetKey(KeyCode.D)) input += 1;
+
+    float currentSpeed = isGrounded ? speed : speed * AirSpeedMultiplier;
+
+    Vector3 target = position;
+    target.x += input * currentSpeed * deltaTime;
+
+    if (!IsBlocked(target))
     {
-        float input = 0;
-        if (Input.GetKey(KeyCode.A)) input -= 1;
-        if (Input.GetKey(KeyCode.D)) input += 1;
-
-        Vector3 target = position;
-        target.x += input * speed * deltaTime;
-
-        if (!IsBlocked(target))
-        {
-            position.x = target.x;
-        }
+        position.x = target.x;
     }
+}
 
     private void MoveVertical(float deltaTime)
     {

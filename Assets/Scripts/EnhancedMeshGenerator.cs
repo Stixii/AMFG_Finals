@@ -5,7 +5,8 @@ using UnityEngine;
 public class EnhancedMeshGenerator : MonoBehaviour
 {
     [Header("Rendering")]
-    public Material material;
+    public Material worldMaterial;
+    public Material playerMaterial;
     public int instanceCount = 100;
     public float width = 1f;
     public float height = 1f;
@@ -41,7 +42,7 @@ public class EnhancedMeshGenerator : MonoBehaviour
         SetupCamera();
 
         Mesh mesh = CubeMeshBuilder.Build(width, height, depth);
-        boxRenderer = new InstancedBoxRenderer(mesh, material);
+        boxRenderer = new InstancedBoxRenderer(mesh, worldMaterial);
 
         world = new BoxWorld(width, height, depth);
 
