@@ -84,4 +84,9 @@ public class BoxWorld
         CollisionManager.Instance.UpdateMatrix(id, matrix);
         return id;
     }
+
+    public void CreateWalls(Vector3 position, float wallWidth, float wallDepth)
+    {
+        
+    }
 }

@@ -33,6 +33,11 @@ public class EnhancedMeshGenerator : MonoBehaviour
     public float groundWidth = 200f;
     public float groundDepth = 200f;
 
+    [Header("Walls")]
+    public float wallY = 2f;
+    public float wallWidth = 1f;
+    public float wallDepth = 1f;
+
     private BoxWorld world;
     private PlayerController player;
     private InstancedBoxRenderer boxRenderer;
@@ -48,7 +53,11 @@ public class EnhancedMeshGenerator : MonoBehaviour
 
         Vector3 playerStart = new Vector3(0, 10, constantZPosition);
         world.CreatePlayer(playerStart);
+
+        //World creation
         world.CreateGround(new Vector3(0, groundY, constantZPosition), groundWidth, groundDepth);
+        world.CreateWalls(new Vector3(0,wallY,constantZPosition), wallWidth, wallDepth);
+
         world.SpawnRandomBoxes(instanceCount - 2, new Vector2(minX, maxX), new Vector2(minY, maxY), constantZPosition);
 
         player = new PlayerController(world, cameraFollow, playerStart, movementSpeed, gravity, jumpHeight);
