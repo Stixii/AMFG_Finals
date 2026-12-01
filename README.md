@@ -1,3 +1,5 @@
+#AMFG VID: https://drive.google.com/drive/folders/1WIq5mDruxRqD7764fTDoWnvC-I0Wo8nu
+
 # DrawnUnity
 
 Finals Exam for Applied Mathematics — a Unity 6 / URP project. Boxes and quads are drawn procedurally with `Graphics.DrawMeshInstanced` and `Matrix4x4` transforms rather than GameObjects/Colliders, so the math (vertices, winding, TRS matrices, AABB collision) stays visible in code instead of being hidden behind editor components.
