@@ -28,10 +28,26 @@ public class BoxWorld
 
     public void CreateGround(Vector3 position, float groundWidth, float groundDepth)
     {
-        Vector3 scale = new Vector3(groundWidth, 1f, groundDepth);
-        AddBox(position, Quaternion.identity, scale, scale, isPlayer: false);
-    }
+    Vector3 scale = new Vector3(groundWidth, 1f, groundDepth);
 
+    //Register the ground normally, so its collider remains centered.
+    AddBox(position, Quaternion.identity, scale, scale, isPlayer: false);
+
+    //Correct the render position 
+    Vector3 renderOffset = new Vector3(
+        -groundWidth * 0.5f,
+        0,
+        -groundDepth * 0.5f
+    );
+
+    int matrixIndex = Matrices.Count - 1;
+
+    Matrices[matrixIndex] = Matrix4x4.TRS(
+        position + renderOffset,
+        Quaternion.identity,
+        scale
+    );
+}
     public void SpawnRandomBoxes(int count, Vector2 xRange, Vector2 yRange, float z)
     {
         for (int i = 0; i < count; i++)

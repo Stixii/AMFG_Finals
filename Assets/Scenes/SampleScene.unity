@@ -529,13 +529,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3153005c4297bcd4ba3ac8bbaa0f789d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  material: {fileID: 2100000, guid: 106fe088a043891468d7fe3daef900db, type: 2}
+  worldMaterial: {fileID: 2100000, guid: 106fe088a043891468d7fe3daef900db, type: 2}
+  playerMaterial: {fileID: 0}
   instanceCount: 1
   width: 1
   height: 1
   depth: 1
   movementSpeed: 5
   gravity: 9.8
+  jumpHeight: 5
   cameraFollow: {fileID: 0}
   constantZPosition: 0
   minX: -50
@@ -543,7 +545,7 @@ MonoBehaviour:
   minY: -50
   maxY: 50
   groundY: 0
-  groundWidth: 40
+  groundWidth: 50
   groundDepth: 1
 --- !u!4 &1548962866
 Transform:
