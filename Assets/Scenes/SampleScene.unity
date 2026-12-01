@@ -530,7 +530,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   worldMaterial: {fileID: 2100000, guid: 106fe088a043891468d7fe3daef900db, type: 2}
-  playerMaterial: {fileID: 0}
+  playerMaterial: {fileID: 2100000, guid: 7f378d8c87ec11f4fbd29333790d266d, type: 2}
   instanceCount: 1
   width: 1
   height: 1
@@ -538,6 +538,12 @@ MonoBehaviour:
   movementSpeed: 5
   gravity: 9.8
   jumpHeight: 5
+  startingLives: 3
+  fireballPickupMaterial: {fileID: 2100000, guid: efbcafec1b6a331478d8cf1e06768ae9, type: 2}
+  lifePickupMaterial: {fileID: 2100000, guid: 3a06df904657f5c45af6449514c9b9a4, type: 2}
+  invinciblePickupMaterial: {fileID: 2100000, guid: 07be3a77c7881e64ba88587e52717164, type: 2}
+  fireballMaterial: {fileID: 2100000, guid: efbcafec1b6a331478d8cf1e06768ae9, type: 2}
+  enemyMaterial: {fileID: 2100000, guid: 68663d960fe9d214eaf88da9a4891a5a, type: 2}
   cameraFollow: {fileID: 0}
   constantZPosition: 0
   minX: -50
@@ -547,6 +553,9 @@ MonoBehaviour:
   groundY: 0
   groundWidth: 50
   groundDepth: 1
+  wallY: 2
+  wallWidth: 1
+  wallDepth: 1
 --- !u!4 &1548962866
 Transform:
   m_ObjectHideFlags: 0

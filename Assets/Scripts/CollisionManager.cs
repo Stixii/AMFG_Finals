@@ -11,12 +11,15 @@ public class AABBBounds
     public Vector3 Max { get; private set; }
     public int ID { get; private set; }
     public bool IsPlayer { get; private set; }
+    // Triggers detect overlaps but never block movement (powerups, fireballs, enemies).
+    public bool IsTrigger { get; private set; }
     public Matrix4x4 Matrix { get; set; }
 
-    public AABBBounds(Vector3 center, Vector3 size, int id, bool isPlayer = false)
+    public AABBBounds(Vector3 center, Vector3 size, int id, bool isPlayer = false, bool isTrigger = false)
     {
         ID = id;
         IsPlayer = isPlayer;
+        IsTrigger = isTrigger;
         UpdateBounds(center, size);
     }
 
@@ -61,10 +64,10 @@ public class CollisionManager : MonoBehaviour
     private readonly Dictionary<int, AABBBounds> _colliders = new Dictionary<int, AABBBounds>();
     private int nextID = 0;
 
-    public int RegisterCollider(Vector3 center, Vector3 size, bool isPlayer = false)
+    public int RegisterCollider(Vector3 center, Vector3 size, bool isPlayer = false, bool isTrigger = false)
     {
         int id = nextID++;
-        _colliders[id] = new AABBBounds(center, size, id, isPlayer);
+        _colliders[id] = new AABBBounds(center, size, id, isPlayer, isTrigger);
         return id;
     }
 
@@ -89,7 +92,8 @@ public class CollisionManager : MonoBehaviour
         }
     }
 
-    // Checks box "id" against every other box as if it were at newCenter.
+    // Checks box "id" against every other SOLID box as if it were at newCenter.
+    // Triggers are skipped, so they never block movement.
     public bool CheckCollision(int id, Vector3 newCenter, out List<int> collidingIds)
     {
         collidingIds = new List<int>();
@@ -101,6 +105,7 @@ public class CollisionManager : MonoBehaviour
         foreach (var kvp in _colliders)
         {
             if (kvp.Key == id) continue;
+            if (kvp.Value.IsTrigger) continue;
 
             if (temp.Intersects(kvp.Value))
             {
@@ -108,6 +113,26 @@ public class CollisionManager : MonoBehaviour
             }
         }
         return collidingIds.Count > 0;
+    }
+
+    // Like CheckCollision, but triggers count too, and the caller's list is reused (no allocation).
+    public void GetOverlaps(int id, Vector3 center, List<int> results)
+    {
+        results.Clear();
+        if (!_colliders.TryGetValue(id, out AABBBounds current))
+            return;
+
+        AABBBounds temp = new AABBBounds(center, current.Size, -1);
+
+        foreach (var kvp in _colliders)
+        {
+            if (kvp.Key == id) continue;
+
+            if (temp.Intersects(kvp.Value))
+            {
+                results.Add(kvp.Key);
+            }
+        }
     }
 
     public Matrix4x4 GetMatrix(int id)
