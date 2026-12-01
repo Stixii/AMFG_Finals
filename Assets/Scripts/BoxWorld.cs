@@ -85,8 +85,42 @@ public class BoxWorld
         return id;
     }
 
+    public void CreateWall(Vector3 position, float wallWidth, float wallHeight, float wallDepth)
+{
+    Vector3 scale = new Vector3(wallWidth, wallHeight, wallDepth);
+
+    //Register the walls collider and create its render matrix
+    AddBox(position, Quaternion.identity, scale, scale, isPlayer: false);
+
+    //Correct the mesh's corner-origin to match the centered collider
+    Vector3 renderOffset = new Vector3(
+        -wallWidth * 0.5f,
+        -wallHeight * 0.5f,
+        -wallDepth * 0.5f
+    );
+
+    int matrixIndex = Matrices.Count - 1;
+
+    Matrices[matrixIndex] = Matrix4x4.TRS(
+        position + renderOffset,
+        Quaternion.identity,
+        scale
+    );
+}
+
     public void CreateWalls(Vector3 position, float wallWidth, float wallDepth)
-    {
-        
-    }
+{
+    float wallHeight = 2f;
+    float wallThickness = 1f;
+
+    // Wall 1
+    CreateWall(
+        position + new Vector3(-10f, wallHeight, 0f),
+        wallWidth,
+        wallHeight,
+        wallThickness
+    );
+}
+
+
 }

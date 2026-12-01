@@ -56,7 +56,7 @@ public class EnhancedMeshGenerator : MonoBehaviour
 
         //World creation
         world.CreateGround(new Vector3(0, groundY, constantZPosition), groundWidth, groundDepth);
-        world.CreateWalls(new Vector3(0,wallY,constantZPosition), wallWidth, wallDepth);
+        world.CreateWalls(new Vector3(0, wallY, constantZPosition),10f,10f);
 
         world.SpawnRandomBoxes(instanceCount - 2, new Vector2(minX, maxX), new Vector2(minY, maxY), constantZPosition);
 
