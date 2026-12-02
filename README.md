@@ -1,4 +1,5 @@
 # Dwyane Seda
+CV: https://docs.google.com/document/d/1EWPehLuiOIESc3_MLSdB9SGrSLYW7ETd37v3g94nVSE/edit?tab=t.0
 
 # AMFG VID: https://drive.google.com/drive/folders/1WIq5mDruxRqD7764fTDoWnvC-I0Wo8nu
 
