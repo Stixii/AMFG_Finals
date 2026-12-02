@@ -10,9 +10,9 @@ Finals Exam for Applied Mathematics — a Unity 6 / URP project. Boxes and quads
 
 ## Assignment requirements
 
-1. Add jump functionality
+<!-- 1. Add jump functionality
    * jump must be fast when going up and slow when going down
-   * player speed reduced in half when in the air.
+   * player speed reduced in half when in the air. -->
 2. Add Powerups
    * fireball that goes in a straight line
    * gives the player an extra life

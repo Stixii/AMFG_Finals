@@ -93,7 +93,7 @@ public class EnhancedMeshGenerator : MonoBehaviour
     void Update()
     {
         player.Tick(Time.deltaTime);
-        powerups.Tick(Time.deltaTime, player.Position); // before enemies, so a pickup applies before a hit
+        powerups.Tick(Time.deltaTime, player.Position);
         enemies.Tick(Time.deltaTime, player.Position);
 
         boxRenderer.Render(world.Matrices);
@@ -104,7 +104,7 @@ public class EnhancedMeshGenerator : MonoBehaviour
         enemyRenderer.Render(enemies.Matrices);
     }
 
-    // Quick debug readout. Replace with a proper UI script later.
+
     void OnGUI()
     {
         if (stats == null) return;
@@ -120,7 +120,7 @@ public class EnhancedMeshGenerator : MonoBehaviour
         }
     }
 
-    // One of each powerup and a few patrolling enemies, in a row on the ground.
+    //One of each powerup and a few patrolling enemies, in a row on the ground.
     private void SpawnStartingPickupsAndEnemies()
     {
         float y = groundY + 1f; // standing height on the ground
@@ -152,7 +152,7 @@ public class EnhancedMeshGenerator : MonoBehaviour
         }
         else
         {
-            // No camera in the scene yet — create one so the sample still runs.
+
             GameObject cameraObj = new GameObject("PlayerCamera");
             Camera cam = cameraObj.AddComponent<Camera>();
             cameraFollow = cameraObj.AddComponent<PlayerCameraFollow>();
@@ -163,7 +163,7 @@ public class EnhancedMeshGenerator : MonoBehaviour
         cameraFollow.smoothSpeed = 0.1f;
     }
 
-    // Hook this up to a button to test spawning more boxes at runtime.
+
     public void AddRandomBox()
     {
         world.AddRandomBox(new Vector2(minX, maxX), new Vector2(minY, maxY), constantZPosition);

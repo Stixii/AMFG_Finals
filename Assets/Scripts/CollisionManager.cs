@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// A box with no rotation, described by a center and a size.
 public class AABBBounds
 {
     public Vector3 Center { get; private set; }
@@ -11,7 +10,7 @@ public class AABBBounds
     public Vector3 Max { get; private set; }
     public int ID { get; private set; }
     public bool IsPlayer { get; private set; }
-    // Triggers detect overlaps but never block movement (powerups, fireballs, enemies).
+
     public bool IsTrigger { get; private set; }
     public Matrix4x4 Matrix { get; set; }
 
@@ -32,7 +31,7 @@ public class AABBBounds
         Max = center + Extents;
     }
 
-    // Two boxes overlap unless one is fully to one side of the other on some axis.
+    //Two boxes overlap unless one is fully to one side of the other on some axis.
     public bool Intersects(AABBBounds other)
     {
         return !(Max.x < other.Min.x || Min.x > other.Max.x ||
@@ -92,8 +91,7 @@ public class CollisionManager : MonoBehaviour
         }
     }
 
-    // Checks box "id" against every other SOLID box as if it were at newCenter.
-    // Triggers are skipped, so they never block movement.
+
     public bool CheckCollision(int id, Vector3 newCenter, out List<int> collidingIds)
     {
         collidingIds = new List<int>();
@@ -115,7 +113,6 @@ public class CollisionManager : MonoBehaviour
         return collidingIds.Count > 0;
     }
 
-    // Like CheckCollision, but triggers count too, and the caller's list is reused (no allocation).
     public void GetOverlaps(int id, Vector3 center, List<int> results)
     {
         results.Clear();

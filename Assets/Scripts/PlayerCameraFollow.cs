@@ -1,8 +1,8 @@
 using UnityEngine;
 
-// Smoothly follows a target position on chosen axes, with an optional clamp.
-// Position is pushed in via SetPlayerPosition (called each frame by PlayerController),
-// since the player is a Matrix4x4, not a GameObject with a Transform.
+//Smoothly follows a target position on chosen axes, with an optional clamp.
+//Position is pushed in via SetPlayerPosition (called each frame by PlayerController),
+//since the player is a Matrix4x4, not a GameObject with a Transform.
 public class PlayerCameraFollow : MonoBehaviour
 {
     [Header("Follow Target")]
@@ -30,7 +30,7 @@ public class PlayerCameraFollow : MonoBehaviour
 
     void LateUpdate()
     {
-        if (!hasTarget) return; // SetPlayerPosition hasn't run yet
+        if (!hasTarget) return; 
 
         Vector3 desiredPosition = transform.position;
 
@@ -46,6 +46,5 @@ public class PlayerCameraFollow : MonoBehaviour
 
         transform.position = Vector3.Lerp(transform.position, desiredPosition, smoothSpeed);
 
-        // transform.LookAt(playerPosition); // uncomment to rotate the camera toward the player
     }
 }

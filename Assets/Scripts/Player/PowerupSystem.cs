@@ -3,7 +3,6 @@ using UnityEngine;
 
 public enum PowerupType { Fireball, ExtraLife, Invincibility }
 
-// Only job: own the pickups lying in the world and the fireballs flying through it.
 // Pickups and fireballs are "trigger" colliders, so they never block the player.
 public class PowerupSystem
 {
@@ -28,7 +27,7 @@ public class PowerupSystem
         public float TimeLeft;
     }
 
-    // One matrix list per look, so each can be drawn with its own material.
+    //One matrix list per look, so each can be drawn with its own material
     public List<Matrix4x4> FireballPickups { get; } = new List<Matrix4x4>();
     public List<Matrix4x4> LifePickups { get; } = new List<Matrix4x4>();
     public List<Matrix4x4> InvinciblePickups { get; } = new List<Matrix4x4>();
@@ -39,7 +38,7 @@ public class PowerupSystem
     private readonly EnemySystem enemies;
     private readonly List<Pickup> pickups = new List<Pickup>();
     private readonly List<Projectile> projectiles = new List<Projectile>();
-    private readonly List<int> overlaps = new List<int>(); // reused so we don't allocate every frame
+    private readonly List<int> overlaps = new List<int>();
 
     public PowerupSystem(BoxWorld world, PlayerStats stats, EnemySystem enemies)
     {
@@ -54,11 +53,11 @@ public class PowerupSystem
         pickups.Add(new Pickup { Id = id, Type = type, Position = position });
     }
 
-    // direction: +1 = right, -1 = left. The fireball flies in a straight horizontal line.
+    //The fireball flies in a straight horizontal line
     public void SpawnFireball(Vector3 playerPosition, float direction)
     {
         Vector3 size = world.ScaledSize(Vector3.one * FireballScale);
-        float gap = world.ScaledSize(Vector3.one).x * 0.5f + size.x * 0.5f + 0.05f; // start just outside the player
+        float gap = world.ScaledSize(Vector3.one).x * 0.5f + size.x * 0.5f + 0.05f;
 
         Vector3 origin = playerPosition + new Vector3(direction * gap, 0f, 0f);
         int id = CollisionManager.Instance.RegisterCollider(origin, size, isPlayer: false, isTrigger: true);
@@ -72,7 +71,6 @@ public class PowerupSystem
         });
     }
 
-    // Call after the player has moved this frame.
     public void Tick(float deltaTime, Vector3 playerPosition)
     {
         CollectPickups(playerPosition);
@@ -123,7 +121,7 @@ public class PowerupSystem
             fireball.Position += fireball.Direction * FireballSpeed * deltaTime;
             CollisionManager.Instance.UpdateCollider(fireball.Id, fireball.Position, size);
 
-            // Kills enemies, destroys obstacles, and stops against walls and the ground.
+            //Kills enemies stops against walls and the ground.
             bool hit = false;
             CollisionManager.Instance.GetOverlaps(fireball.Id, fireball.Position, overlaps);
             foreach (int otherId in overlaps)

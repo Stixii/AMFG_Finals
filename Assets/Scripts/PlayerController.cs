@@ -17,7 +17,7 @@ public class PlayerController
     private Vector3 position;
     private Vector3 velocity;
     private bool isGrounded;
-    private float facing = 1f; // +1 = right, -1 = left. Fireballs fly this way.
+    private float facing = 1f;
 
     public Vector3 Position => position;
 
@@ -38,7 +38,7 @@ public class PlayerController
     public void Tick(float deltaTime)
     {
         stats.Tick(deltaTime);
-        if (stats.IsDead) return; // out of lives: the player freezes
+        if (stats.IsDead) return; 
 
         UpdateGrounded();
         HandleJumpInput();
@@ -51,7 +51,7 @@ public class PlayerController
         cameraFollow?.SetPlayerPosition(position);
     }
 
-    // Probe just below the player to see if there's something to stand on.
+    //Probe just below the player to see if there's something to stand on.
     private void UpdateGrounded()
     {
         Vector3 below = position;
@@ -69,7 +69,6 @@ public class PlayerController
 
     private void Jump()
     {
-        // v = sqrt(2 * g * h) gives exactly jumpHeight units of rise.
         velocity.y = Mathf.Sqrt(2f * gravity * jumpHeight);
         isGrounded = false;
     }
@@ -128,9 +127,6 @@ public class PlayerController
         }
     }
 
-    // smash = true is for real movement: while invincible, every random obstacle we touch is destroyed
-    // and only things that can't be destroyed (ground, walls) still block us.
-    // smash = false is for look-ahead probes like the ground check, which must not destroy anything.
     private bool IsBlocked(Vector3 proposedPosition, bool smash)
     {
         if (!CollisionManager.Instance.CheckCollision(world.PlayerId, proposedPosition, out List<int> hits))

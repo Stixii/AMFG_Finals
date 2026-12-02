@@ -3,8 +3,8 @@ using UnityEngine;
 
 public enum BoxKind { Player, Ground, Wall, Obstacle }
 
-// Only job: create and hold every box in the world (player, ground, walls, random boxes),
-// keeping each one's render matrix and CollisionManager entry in sync.
+//Only job: create and hold every box in the world (player, ground, walls, random boxes),
+//keeping each one's render matrix and CollisionManager entry in sync.
 public class BoxWorld
 {
     public List<Matrix4x4> Matrices { get; } = new List<Matrix4x4>();
@@ -14,8 +14,7 @@ public class BoxWorld
     private readonly float height;
     private readonly float depth;
 
-    // Matrices[i] belongs to the collider id matrixIds[i]; indexById is the reverse lookup.
-    // Together they let a box be removed without breaking the other boxes' indices.
+
     private readonly List<int> matrixIds = new List<int>();
     private readonly Dictionary<int, int> indexById = new Dictionary<int, int>();
     private readonly Dictionary<int, BoxKind> kinds = new Dictionary<int, BoxKind>();
@@ -36,10 +35,10 @@ public class BoxWorld
     {
         Vector3 scale = new Vector3(groundWidth, 1f, groundDepth);
 
-        // Register the ground normally, so its collider remains centered.
+  
         int id = AddBox(position, Quaternion.identity, scale, scale, BoxKind.Ground);
 
-        // Correct the render position
+
         Vector3 renderOffset = new Vector3(
             -groundWidth * 0.5f,
             0,
@@ -69,7 +68,7 @@ public class BoxWorld
         AddBox(position, rotation, scale, ScaledSize(scale), BoxKind.Obstacle);
     }
 
-    // Called every frame by PlayerController to write the player's new position back.
+  
     public void MovePlayer(Vector3 position)
     {
         Matrix4x4 matrix = Matrix4x4.TRS(position, Quaternion.identity, Vector3.one);
@@ -82,10 +81,10 @@ public class BoxWorld
     {
         Vector3 scale = new Vector3(wallWidth, wallHeight, wallDepth);
 
-        // Register the walls collider and create its render matrix
+        //Register the walls collider and create its render matrix
         int id = AddBox(position, Quaternion.identity, scale, scale, BoxKind.Wall);
 
-        // Correct the mesh's corner-origin to match the centered collider
+        //Correct the mesh's corner-origin to match the centered collider
         Vector3 renderOffset = new Vector3(
             -wallWidth * 0.5f,
             -wallHeight * 0.5f,
@@ -113,16 +112,18 @@ public class BoxWorld
         );
     }
 
+
+
     // ---- Queries used by powerups / enemies ----
 
     // Anything solid that isn't the player (ground, walls, obstacles).
     public bool IsSolid(int id) => kinds.TryGetValue(id, out BoxKind kind) && kind != BoxKind.Player;
 
-    // What makes an enemy turn around. Not the ground, since enemies walk on it.
+    
     public bool BlocksEnemies(int id) =>
         kinds.TryGetValue(id, out BoxKind kind) && (kind == BoxKind.Wall || kind == BoxKind.Obstacle);
 
-    // Destroys the box if it's a random obstacle. Ground, walls and the player can't be destroyed.
+    
     public bool TryDestroyObstacle(int id)
     {
         if (!kinds.TryGetValue(id, out BoxKind kind) || kind != BoxKind.Obstacle)
@@ -132,12 +133,11 @@ public class BoxWorld
         return true;
     }
 
-    // Size of a collider for a box of this scale (also the player size when scale = one).
+
     public Vector3 ScaledSize(Vector3 scale) => new Vector3(width * scale.x, height * scale.y, depth * scale.z);
 
-    // Render matrix for enemies, pickups and fireballs. They are drawn the same way the player is
-    // (mesh corner at the collider's center), shifted so smaller boxes stay centered on the same spot.
-    // If you correct the player's render offset, change it here and they all follow.
+    //render matrix for enemies, pickups and fireballs. They are drawn the same way the player is
+
     public Matrix4x4 DrawMatrix(Vector3 center, Vector3 scale)
     {
         Vector3 shift = (ScaledSize(Vector3.one) - ScaledSize(scale)) * 0.5f;
@@ -158,7 +158,6 @@ public class BoxWorld
         return id;
     }
 
-    // Swap-remove: move the last box into the freed slot so nothing else shifts.
     private void RemoveBox(int id)
     {
         int index = indexById[id];

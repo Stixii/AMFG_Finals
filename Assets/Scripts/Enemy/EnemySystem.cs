@@ -1,9 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Only job: own the enemies. Each one patrols left/right, turns around at the ends of its
-// patrol range or when it runs into a wall/obstacle, and damages the player on contact.
-// Enemies are "trigger" colliders: the player walks into them (and gets hurt) instead of bumping off them.
 public class EnemySystem
 {
     private const float PatrolSpeed = 3f;
@@ -22,7 +19,7 @@ public class EnemySystem
     private readonly BoxWorld world;
     private readonly PlayerStats stats;
     private readonly List<Enemy> enemies = new List<Enemy>();
-    private readonly List<int> overlaps = new List<int>(); // reused so we don't allocate every frame
+    private readonly List<int> overlaps = new List<int>(); 
 
     public EnemySystem(BoxWorld world, PlayerStats stats)
     {
@@ -30,7 +27,7 @@ public class EnemySystem
         this.stats = stats;
     }
 
-    // Patrols from (position.x - patrolRange) to (position.x + patrolRange), starting to the right.
+    //Patrols from (position.x - patrolRange) to (position.x + patrolRange), starting to the right.
     public void Spawn(Vector3 position, float patrolRange)
     {
         int id = CollisionManager.Instance.RegisterCollider(position, world.ScaledSize(Vector3.one), isPlayer: false, isTrigger: true);
@@ -43,7 +40,7 @@ public class EnemySystem
         });
     }
 
-    // Used by fireballs. Returns true if "id" was an enemy (which is now dead).
+    //Used by fireballs. Returns true if "id" was an enemy (which is now dead).
     public bool TryKill(int id)
     {
         for (int i = 0; i < enemies.Count; i++)
@@ -83,7 +80,6 @@ public class EnemySystem
         }
     }
 
-    // The ground is ignored on purpose: enemies walk along it, so they always touch it.
     private bool TouchesBlocker(int enemyId, Vector3 position)
     {
         CollisionManager.Instance.GetOverlaps(enemyId, position, overlaps);
@@ -104,7 +100,7 @@ public class EnemySystem
 
             if (stats.IsInvincible)
             {
-                Kill(i); // invincible player kills whatever it touches
+                Kill(i); //invincible player kills whatever it touches
             }
             else
             {
