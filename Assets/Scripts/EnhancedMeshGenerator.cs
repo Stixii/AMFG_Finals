@@ -25,6 +25,10 @@ public class EnhancedMeshGenerator : MonoBehaviour
     public Material fireballMaterial;
     public Material enemyMaterial;
 
+    [Header("Game Rules")]
+    [Tooltip("Time in seconds before the player loses.")]
+    public float timeLimit = 120f; // 2 minutes
+
     [Header("Camera")]
     public PlayerCameraFollow cameraFollow;
 
@@ -52,6 +56,10 @@ public class EnhancedMeshGenerator : MonoBehaviour
     private PowerupSystem powerups;
     private EnemySystem enemies;
 
+    private enum GameState { Playing, Won, Lost }
+    private GameState state = GameState.Playing;
+    private float timeLeft;
+
     private InstancedBoxRenderer boxRenderer;
     private InstancedBoxRenderer fireballPickupRenderer;
     private InstancedBoxRenderer lifePickupRenderer;
@@ -62,6 +70,8 @@ public class EnhancedMeshGenerator : MonoBehaviour
     void Start()
     {
         SetupCamera();
+        timeLeft = timeLimit;
+        state = GameState.Playing;
 
         Mesh mesh = CubeMeshBuilder.Build(width, height, depth);
         boxRenderer = new InstancedBoxRenderer(mesh, worldMaterial);
@@ -92,9 +102,13 @@ public class EnhancedMeshGenerator : MonoBehaviour
 
     void Update()
     {
-        player.Tick(Time.deltaTime);
-        powerups.Tick(Time.deltaTime, player.Position);
-        enemies.Tick(Time.deltaTime, player.Position);
+        if (state == GameState.Playing)
+        {
+            player.Tick(Time.deltaTime);
+            powerups.Tick(Time.deltaTime, player.Position);
+            enemies.Tick(Time.deltaTime, player.Position);
+            UpdateGameState();
+        }
 
         boxRenderer.Render(world.Matrices);
         fireballPickupRenderer.Render(powerups.FireballPickups);
@@ -105,6 +119,22 @@ public class EnhancedMeshGenerator : MonoBehaviour
     }
 
 
+    // Checked after everything has moved this frame. Win is checked first so killing the
+    // last enemy on the same frame the timer hits zero still counts as a win.
+    private void UpdateGameState()
+    {
+        timeLeft = Mathf.Max(0f, timeLeft - Time.deltaTime);
+
+        if (enemies.AliveCount == 0)
+        {
+            state = GameState.Won;
+        }
+        else if (stats.IsDead || timeLeft <= 0f)
+        {
+            state = GameState.Lost;
+        }
+    }
+
     void OnGUI()
     {
         if (stats == null) return;
@@ -114,9 +144,19 @@ public class EnhancedMeshGenerator : MonoBehaviour
         {
             GUI.Label(new Rect(10, 35, 400, 25), $"INVINCIBLE  {stats.InvincibleTimeLeft:0.0}s");
         }
-        if (stats.IsDead)
+
+        int minutes = Mathf.FloorToInt(timeLeft / 60f);
+        int seconds = Mathf.CeilToInt(timeLeft % 60f);
+        if (seconds == 60) { minutes++; seconds = 0; }
+        GUI.Label(new Rect(10, 60, 400, 25), $"Time: {minutes}:{seconds:00}   Enemies left: {enemies.AliveCount}");
+
+        if (state == GameState.Won)
         {
-            GUI.Label(new Rect(10, 60, 400, 25), "GAME OVER");
+            GUI.Label(new Rect(10, 85, 400, 25), "YOU WIN!");
+        }
+        else if (state == GameState.Lost)
+        {
+            GUI.Label(new Rect(10, 85, 400, 25), stats.IsDead ? "GAME OVER - out of lives" : "GAME OVER - time ran out");
         }
     }
 

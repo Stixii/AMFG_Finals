@@ -9,12 +9,13 @@ public class EnemySystem
     {
         public int Id;
         public Vector3 Position;
-        public float Direction = 1f; // +1 = right, -1 = left
+        public float Direction = 1f;
         public float MinX;
         public float MaxX;
     }
 
     public List<Matrix4x4> Matrices { get; } = new List<Matrix4x4>();
+    public int AliveCount => enemies.Count;
 
     private readonly BoxWorld world;
     private readonly PlayerStats stats;
@@ -71,7 +72,7 @@ public class EnemySystem
 
             if (next.x < enemy.MinX || next.x > enemy.MaxX || TouchesBlocker(enemy.Id, next))
             {
-                enemy.Direction = -enemy.Direction; // turn around and stay put this frame
+                enemy.Direction = -enemy.Direction;
                 continue;
             }
 

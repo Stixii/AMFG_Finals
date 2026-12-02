@@ -544,6 +544,7 @@ MonoBehaviour:
   invinciblePickupMaterial: {fileID: 2100000, guid: 07be3a77c7881e64ba88587e52717164, type: 2}
   fireballMaterial: {fileID: 2100000, guid: efbcafec1b6a331478d8cf1e06768ae9, type: 2}
   enemyMaterial: {fileID: 2100000, guid: 68663d960fe9d214eaf88da9a4891a5a, type: 2}
+  timeLimit: 120
   cameraFollow: {fileID: 0}
   constantZPosition: 0
   minX: -50
@@ -551,7 +552,7 @@ MonoBehaviour:
   minY: -50
   maxY: 50
   groundY: 0
-  groundWidth: 50
+  groundWidth: 100
   groundDepth: 1
   wallY: 2
   wallWidth: 1
